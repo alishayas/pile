@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pile. | Your floordrobe, sold.</title>
+<meta name="description" content="pile. turns a camera roll of clothes into ready-to-post second-hand listings. A native SwiftUI iOS prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* COLOURS AND FONTS: change these and the whole page updates */
+:root{
+  --red:#C8334B;
+  --maroon:#2A0D14;
+  --blush:#FDF3F4;
+  --butter:#FAE08C;
+  --pink:#F7D0DA;
+  --head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--maroon);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:0}
+h2{font-size:clamp(36px,6vw,64px)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.btn{display:inline-block;border:2px solid var(--maroon);border-radius:999px;padding:12px 24px;font-weight:700;font-size:16px;text-decoration:none;background:var(--blush);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--maroon);color:var(--blush)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.sticker{display:inline-block;background:var(--butter);border:1.5px solid var(--maroon);border-radius:10px;padding:3px 12px;font-size:13px;font-weight:700;transform:rotate(-3deg)}
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:12px}
+nav .logo{font-family:var(--head);font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none;color:#fff}
+nav .links{display:flex;gap:20px;font-size:15px;font-weight:500}
+nav .links a{text-decoration:none;color:#fff}
+nav .links a:hover{text-decoration:underline}
+/* HERO */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:36px 0 72px}
+.hero h1{font-size:clamp(88px,17vw,190px);letter-spacing:-.06em;margin-bottom:6px}
+.hero .tag{font-family:var(--head);font-weight:800;font-size:clamp(24px,3.4vw,38px);letter-spacing:-.03em;margin:0 0 18px}
+.hero p.lead{font-size:19px;max-width:26em;margin:0 0 26px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.out{background:transparent;color:#fff;border-color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500}
+.fan{position:relative;height:340px;max-width:380px;margin:0 auto;width:100%}
+.fan .c{position:absolute;width:150px;height:190px;border:2.5px solid var(--maroon);border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(42,13,20,.18)}
+.fan .c svg{width:76px;height:76px;stroke:var(--maroon);fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fan .c1{background:var(--pink);left:10px;top:60px;transform:rotate(-9deg)}
+.fan .c2{background:var(--butter);right:8px;top:36px;transform:rotate(8deg)}
+.fan .c3{background:#fff;left:105px;top:100px;transform:rotate(-1deg);z-index:2}
+.fan .sticker{position:absolute;left:40px;bottom:6px;z-index:3;background:var(--maroon);color:var(--butter);border-color:var(--maroon)}
+section{padding:76px 0}
+.intro{max-width:36em;margin:14px 0 0;font-size:19px}
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:var(--blush);border:2px solid var(--maroon);border-radius:20px;padding:22px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h3{font-size:24px;margin:14px 0 8px;letter-spacing:-.03em;line-height:1.05}
+.card p{margin:0;font-size:15px}
+.num{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:22px}
+.n1{background:var(--pink)}.n2{background:var(--butter)}.n3{background:var(--red);color:#fff}
+/* SCREENS */
+.screens{background:var(--pink)}
+.strip{display:flex;gap:20px;overflow-x:auto;padding:30px 24px 22px;margin:0 -24px;scroll-snap-type:x proximity}
+.shot{flex:0 0 230px;scroll-snap-align:start;margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 0 rgba(42,13,20,.14)}
+.shot figcaption{font-size:14px;font-weight:500;margin-top:14px}
+.shot figcaption b{display:block;font-family:var(--head);font-size:18px;letter-spacing:-.02em}
+/* FEATURES */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+.feat{display:flex;gap:16px;align-items:flex-start}
+.feat .dot{flex:0 0 14px;height:14px;border-radius:50%;background:var(--red);margin-top:8px}
+.feat h3{font-size:22px;letter-spacing:-.03em;margin-bottom:4px;line-height:1.05}
+.feat p{margin:0;font-size:15px}
+/* WAITLIST */
+.waitlist{background:var(--maroon);color:var(--blush);text-align:center}
+.waitlist .kicker{color:var(--butter)}
+.waitlist .intro{margin:16px auto 0;color:#EBD3D8}
+.waitlist-form[hidden],.waitlist-success[hidden]{display:none!important}
+.waitlist-form{display:flex;gap:12px;max-width:620px;margin:30px auto 0;align-items:stretch}
+.waitlist-form input{flex:1;min-width:0;padding:14px 20px;border:2px solid var(--blush);border-radius:999px;font:inherit;background:var(--blush);color:var(--maroon)}
+.waitlist-form button,.another-email{padding:14px 22px;border:2px solid var(--butter);border-radius:999px;background:var(--butter);color:var(--maroon);font:700 16px var(--body);cursor:pointer}
+.waitlist-form button:disabled{opacity:.65;cursor:wait}
+.waitlist-note{font-size:14px;color:#EBD3D8;margin-top:14px}
+.waitlist-success{max-width:620px;margin:30px auto 0}
+.waitlist-success h3{font-size:28px;line-height:1.15}
+.waitlist-success p{margin:12px 0 20px}
+.waitlist-status{margin:12px auto 0;color:var(--butter);min-height:1.5em}
+.waitlist-status:empty{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.waitlist-form{flex-direction:column}}
+/* NEXT + FOOTER */
+.next{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.next .btn{background:var(--butter)}
+footer{background:var(--red);color:#fff;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{font-weight:700}
+@media(max-width:800px){.hero-grid,.steps,.feats,.facts{grid-template-columns:1fr}.fan{height:300px}.arrow{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tee" viewBox="0 0 64 64"><path d="M22 10l-14 8 6 12 6-3v27h24V27l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z"/></symbol>
+  <symbol id="dress" viewBox="0 0 64 64"><path d="M26 8h12l-2 16 12 34H16l12-34z"/></symbol>
+  <symbol id="pants" viewBox="0 0 64 64"><path d="M20 8h24l4 48H36l-4-30-4 30H16z"/></symbol>
+</svg>
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">pile.</a>
+      <div class="links">
+        <a href="#how">What it does</a>
+                <a href="#waitlist">Join waitlist</a>
+        <a href="../index.html">← Alisha Yasir</a>
+      </div>
+    </nav>
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>pile.</h1>
+        <p class="tag">your floordrobe, sold.</p>
+        <p class="lead">You snap the pile, we do the rest.</p>
+        <div class="btns">
+          <a class="btn dark" href="#how">What it does</a>
+        </div>
+        <div class="chips"><span class="chip">iOS 17+</span></div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="c c1"><svg><use href="#tee"/></svg></div>
+        <div class="c c2"><svg><use href="#pants"/></svg></div>
+        <div class="c c3"><svg><use href="#dress"/></svg></div>
+        <span class="sticker">zero typing</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<!-- 2. HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    
+    <h2>Three steps.<br>Zero typing.</h2>
+    <p class="intro">Selling clothes second-hand is mostly admin: photos, titles, descriptions, prices. pile. does the admin, so the only thing left is deciding what goes.</p>
+    <div class="steps">
+      <div class="card"><div class="num n1">1</div><h3>Dump every photo</h3><p>All at once, any order. pile. sorts out which photos belong to which item.</p></div>
+      <div class="card"><div class="num n2">2</div><h3>We write it all</h3><p>Titles, descriptions, sizes, a fair price and clean backgrounds, ready to edit.</p></div>
+      <div class="card"><div class="num n3">3</div><h3>Post five a day</h3><p>A small daily drop, pasted into Vinted in seconds. You stay in control of the post.</p></div>
+    </div>
+  </div>
+</section>
+<!-- 3. SCREENS -->
+<section class="screens" id="screens">
+  <div class="wrap">
+    <p class="kicker">The product</p>
+    <h2>Six screens,<br>start to sold.</h2>
+    <div class="strip" tabindex="0" aria-label="App screens, scroll sideways">
+      <figure class="shot"><img src="pile-welcome.png" alt="Welcome screen: pile, your floordrobe, sold" loading="lazy"><figcaption><b>Welcome</b>Snap the pile, tap post.</figcaption></figure>
+      <figure class="shot"><img src="pile-sorting.png" alt="Sorting screen showing 18 things found so far" loading="lazy"><figcaption><b>Sorting</b>Photos grouped into items.</figcaption></figure>
+      <figure class="shot"><img src="pile-pile.png" alt="Your pile screen with a grid of listings" loading="lazy"><figcaption><b>Your pile</b>Every item, ready or not.</figcaption></figure>
+      <figure class="shot"><img src="pile-pastepad.png" alt="Paste pad with copy buttons for each listing field" loading="lazy"><figcaption><b>Paste pad</b>One tap per field.</figcaption></figure>
+      <figure class="shot"><img src="pile-price.png" alt="Price nudge suggesting a lower price" loading="lazy"><figcaption><b>Price nudge</b>A gentle push after ten days.</figcaption></figure>
+      <figure class="shot"><img src="pile-wrapped.png" alt="Wrapped summary of what the pile made" loading="lazy"><figcaption><b>Wrapped</b>What your pile made.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<!-- 4. DETAILS -->
+<section>
+  <div class="wrap">
+    <p class="kicker">The details</p>
+    <h2>Small things<br>that matter.</h2>
+    <div class="feats">
+      <div class="feat"><span class="dot"></span><div><h3>Unsure? It asks.</h3><p>When the model can't tell, it asks you instead of guessing, and it never bluffs a brand or size.</p></div></div>
+      <div class="feat"><span class="dot"></span><div><h3>A price, picked for you</h3><p>Quick, fair or hold out, with a note on where similar items usually land.</p></div></div>
+      <div class="feat"><span class="dot"></span><div><h3>No bots</h3><p>The paste pad keeps you in control of the actual post, which keeps your Vinted account safe.</p></div></div>
+      <div class="feat"><span class="dot"></span><div><h3>Nudges in her voice</h3><p>At most one a day, friendly, never guilt-trippy. Tone, timing and price nudges are all in settings.</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- 5. WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div class="wrap">
+    <p class="kicker">Coming soon</p>
+    <h2>Your floordrobe<br>deserves better.</h2>
+    <p class="intro">Be first in line when pile. launches. Leave your email and we'll let you know when it's ready.</p>
+    <form class="waitlist-form" id="waitlist-form" action="https://formspree.io/f/myewajrj" method="POST">
+      <label class="sr-only" for="waitlist-email">Email address</label>
+      <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+      <button type="submit">Join the waitlist &rarr;</button>
+    </form>
+    <div id="waitlist-success" class="waitlist-success" hidden>
+      <h3>You're on the list!</h3>
+      <p>We'll be in touch when pile. is ready.</p>
+      <button type="button" class="another-email" id="another-email">Add another email &rarr;</button>
+    </div>
+    <p id="waitlist-status" class="waitlist-status" role="status" aria-live="polite"></p>
+    <p class="waitlist-note">No spam. Just a little nudge when we're ready.</p>
+  </div>
+</section>
+<!-- 6. NEXT -->
+<section>
+  <div class="wrap">
+    <p class="kicker">What's next</p>
+    <h2>Goodbye clutter.<br>Hello sold.</h2>
+    <p class="intro">pile. is on its way. Join the waitlist and be first to know when it's ready.</p>
+    <div class="next">
+      <a class="btn" href="#waitlist">Join the waitlist →</a>
+      
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>pile. is an independent app not affiliated with Vinted.</span>
+  </div>
+</footer>
+<script>
+// Send the email to Formspree without navigating away from the page.
+const form = document.getElementById('waitlist-form');
+const success = document.getElementById('waitlist-success');
+const status = document.getElementById('waitlist-status');
+const another = document.getElementById('another-email');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Joining…';
+  status.textContent = '';
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('Submission failed');
+    form.reset();
+    form.hidden = true;
+    success.hidden = false;
+  } catch (error) {
+    status.textContent = 'Could not sign you up. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Join the waitlist →';
+  }
+});
+another.addEventListener('click', () => {
+  success.hidden = true;
+  form.hidden = false;
+  status.textContent = '';
+  document.getElementById('waitlist-email').focus();
+});
+</script>
+</body>
+</html>
